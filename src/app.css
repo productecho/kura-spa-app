@@ -1,0 +1,218 @@
+/* CSS Tokens & Global Resets */
+:root {
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Palette - Warm Alabaster Studio (Default) */
+  --ground: #F6F4EE;
+  --surface: #FFFFFF;
+  --surface-subtle: #EDE9DF;
+  --surface-chamois: #E3DDD0;
+  
+  --ink: #181716;
+  --ink-secondary: #58554F;
+  --ink-muted: #8C8880;
+  --ink-faint: #B5B0A6;
+  
+  --accent: #9E5B32; /* Terracotta Earth */
+  --accent-hover: #834A26;
+  --accent-soft: #F2E8E1;
+  
+  --sage-accent: #3F5E4D; /* Juniper Forest */
+  --sage-soft: #E9EFEA;
+
+  --border-hairline: #E3DDD2;
+  --border-strong: #CEC6B7;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-subtle: 0 2px 10px rgba(24, 23, 22, 0.04);
+  --shadow-elevated: 0 16px 36px -8px rgba(24, 23, 22, 0.09);
+  --shadow-modal: 0 25px 60px -15px rgba(24, 23, 22, 0.22);
+  
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Studio Noir Atmosphere */
+[data-theme="noir"] {
+  --ground: #121211;
+  --surface: #1C1B19;
+  --surface-subtle: #272522;
+  --surface-chamois: #312E29;
+
+  --ink: #F5F3EC;
+  --ink-secondary: #BDB7A9;
+  --ink-muted: #827E74;
+  --ink-faint: #56534C;
+
+  --accent: #D78A58;
+  --accent-hover: #E3996A;
+  --accent-soft: #30241C;
+
+  --sage-accent: #6C9B80;
+  --sage-soft: #1D2B22;
+
+  --border-hairline: #2C2A26;
+  --border-strong: #3F3C35;
+
+  --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+}
+
+/* Olive Sanctuary Atmosphere */
+[data-theme="olive"] {
+  --ground: #EBEBE3;
+  --surface: #F5F5EE;
+  --surface-subtle: #DFDFD5;
+  --surface-chamois: #D1D1C5;
+
+  --ink: #1D211C;
+  --ink-secondary: #51594F;
+  --ink-muted: #7E877C;
+  --ink-faint: #A8B0A6;
+
+  --accent: #37533B;
+  --accent-hover: #29402D;
+  --accent-soft: #D7E3D9;
+
+  --sage-accent: #8E5A35;
+  --sage-soft: #EFE4DA;
+
+  --border-hairline: #D5D6CA;
+  --border-strong: #BCBEAF;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 40px;
+  }
+}
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-hairline);
+}
+
+.custom-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.custom-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.img-zoom-box {
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+}
+
+.img-zoom-box img {
+  transition: transform 0.65s var(--ease-fluid);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-zoom-box:hover img {
+  transform: scale(1.04);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s var(--ease-fluid) forwards;
+}
+
+.animate-slide-left {
+  animation: slideLeft 0.38s var(--ease-fluid) forwards;
+}
